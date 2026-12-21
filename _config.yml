@@ -27,7 +27,7 @@ favicon_dark: ./assets/img/favicon-dark.png
 
 # Footnote
 # You may use this option to disable the footnote, "Powered by Jekyll and Minimal Light theme."
-enable_footnote: true
+enable_footnote: false
 
 # Auto Dark Mode
 # You may use this option to disable the automatic dark theme.
@@ -43,7 +43,7 @@ font: "Serif" # or "Sans Serif"
 
 # Use this project as a remote theme for GitHub Pages
 # See the guide here: https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/adding-a-theme-to-your-github-pages-site-using-jekyll
-remote_theme: yaoyao-liu/minimal-light
+# remote_theme: yaoyao-liu/minimal-light
 
 # The following files will be removed from the generated website.
 exclude:
@@ -56,3 +56,5 @@ exclude:
   - LICENSE
   - minimal-light.gemspec
   - html_source_file/
+  - AGENTS.md
+  - scratch.txt
