@@ -1,10 +1,6 @@
 {%- assign profile = site.data.profile -%}
-{%- assign page_description = page.description -%}
-{%- if page_description == nil and page.url == "/" and profile.name and profile.academic_title -%}
-  {%- capture page_description -%}{{ profile.name }} · {{ profile.academic_title }}{%- endcapture -%}
-{%- endif -%}
 <!doctype html>
-<html lang="{{ site.lang | escape }}">
+<html lang="{{ site.lang | escape }}" prefix="og: https://ogp.me/ns#">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,11 +8,7 @@
     {% if page.new_tab_links %}
     <base target="_blank">
     {% endif %}
-    <title>{{ page.title | escape }}{% if profile.name %} | {{ profile.name | escape }}{% endif %}</title>
-    {% if page_description %}
-    <meta name="description" content="{{ page_description | escape }}">
-    {% endif %}
-    <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+    {% include seo.html profile=profile %}
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
     {% if profile.favicon %}
     <link rel="icon" href="{{ profile.favicon | relative_url | escape }}">

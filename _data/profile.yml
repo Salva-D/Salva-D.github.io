@@ -1,5 +1,11 @@
 name: Salvador Dzimah Castro
 academic_title: PhD Student · MIT Operations Research Center
+affiliation:
+  name: MIT Operations Research Center
+  url: https://orc.mit.edu/
+  parent_organization:
+    name: Massachusetts Institute of Technology
+    url: https://www.mit.edu/
 portrait: /assets/img/picture.jpeg
 portrait_alt:
 cv: /assets/files/Dzimah_Salvador_CV.pdf

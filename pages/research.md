@@ -1,7 +1,8 @@
 ---
 layout: page
 title: Research
-description: Publications, talks, and posters.
+seo_title: Research and Publications
+description: Publications, talks, and posters by Salvador Dzimah Castro.
 permalink: /research/
 nav_order: 2
 new_tab_links: true

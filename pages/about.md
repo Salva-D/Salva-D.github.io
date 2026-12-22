@@ -1,6 +1,8 @@
 ---
 layout: about
 title: About
+seo_title: MIT Operations Research Center
+description: Salvador Dzimah Castro is a PhD student at the MIT Operations Research Center studying machine learning, optimization and data-driven decision making.
 permalink: /
 nav_order: 1
 ---

@@ -2,6 +2,9 @@ url: https://salva-d.github.io
 baseurl: ""
 lang: en
 
+plugins:
+  - jekyll-sitemap
+
 exclude:
   - AGENTS.md
   - DESIGN.md

@@ -1,0 +1,36 @@
+{%- assign profile = include.profile -%}
+{%- assign affiliation = profile.affiliation -%}
+{%- assign profile_urls = "" | split: "" -%}
+{%- for link in profile.social_links -%}
+  {%- assign scheme = link.url | split: ":" | first | downcase -%}
+  {%- if scheme == "https" or scheme == "http" -%}
+    {%- assign profile_urls = profile_urls | push: link.url -%}
+  {%- endif -%}
+{%- endfor -%}
+<script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": {{ include.canonical_url | jsonify }},
+        "mainEntity": {
+          "@type": "Person",
+          "@id": {{ include.canonical_url | append: "#person" | jsonify }},
+          "name": {{ profile.name | jsonify }},
+          "url": {{ include.canonical_url | jsonify }},
+          {% if profile.portrait -%}
+          "image": {{ include.image_url | jsonify }},
+          {% endif -%}
+          "affiliation": {
+            "@type": "Organization",
+            "name": {{ affiliation.name | jsonify }},
+            "url": {{ affiliation.url | jsonify }},
+            "parentOrganization": {
+              "@type": "CollegeOrUniversity",
+              "name": {{ affiliation.parent_organization.name | jsonify }},
+              "url": {{ affiliation.parent_organization.url | jsonify }}
+            }
+          },
+          "sameAs": {{ profile_urls | jsonify }}
+        }
+      }
+    </script>

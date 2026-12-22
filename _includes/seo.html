@@ -1,0 +1,31 @@
+{%- assign profile = include.profile -%}
+{%- assign page_title = page.seo_title | default: page.title -%}
+{%- assign seo_title = page_title -%}
+{%- if profile.name -%}
+  {%- if page.url == "/" -%}
+    {%- assign seo_title = profile.name | append: " | " | append: page_title -%}
+  {%- else -%}
+    {%- assign seo_title = page_title | append: " | " | append: profile.name -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign canonical_url = page.url | absolute_url -%}
+{%- assign image_url = profile.portrait | absolute_url -%}
+<title>{{ seo_title | escape }}</title>
+    <link rel="canonical" href="{{ canonical_url | escape }}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ seo_title | escape }}">
+    <meta property="og:url" content="{{ canonical_url | escape }}">
+    {% if page.description -%}
+    <meta name="description" content="{{ page.description | escape }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    {% endif -%}
+    {% if profile.name -%}
+    <meta property="og:site_name" content="{{ profile.name | escape }}">
+    {% endif -%}
+    {% if profile.portrait -%}
+    <meta property="og:image" content="{{ image_url | escape }}">
+    <meta property="og:image:alt" content="Portrait of {{ profile.name | escape }}">
+    {% endif -%}
+    {% if page.url == "/" and profile.name -%}
+    {% include profile-schema.html profile=profile canonical_url=canonical_url image_url=image_url %}
+    {%- endif %}
