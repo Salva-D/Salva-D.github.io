@@ -1,0 +1,37 @@
+{% if include.entries.size > 0 %}
+{% assign date_groups = include.entries | group_by: "date" | sort: "name" | reverse %}
+<ul class="research-list" role="list">
+  {% for date_group in date_groups %}
+  {% for presentation in date_group.items %}
+  <li class="research-entry">
+    <h3 class="research-entry__title">{{ presentation.title | escape }}</h3>
+    {% if presentation.event or presentation.date or presentation.presenter %}
+    <p class="research-entry__venue">
+      {%- if presentation.event -%}
+        {{ presentation.event | escape }}{% if presentation.date %}, {% endif %}
+      {%- endif -%}
+      {%- if presentation.date.size == 4 -%}
+        {{ presentation.date | escape }}
+      {%- elsif presentation.date -%}
+        <time datetime="{{ presentation.date | date: '%Y-%m-%d' }}">{{ presentation.date | date: '%Y' }}</time>
+      {%- endif -%}
+      {%- if presentation.presenter -%}
+        {% if presentation.event or presentation.date %} · {% endif %}Presented by {{ presentation.presenter | escape }}
+      {%- endif -%}
+    </p>
+    {% endif %}
+    {% if presentation.poster or presentation.links.size > 0 %}
+    <ul class="research-entry__links" role="list">
+      {% if presentation.poster %}
+      <li><a href="{{ presentation.poster | relative_url | escape }}" target="_blank" rel="noopener" aria-label="Poster: {{ presentation.title | escape }}">Poster</a></li>
+      {% endif %}
+      {% for link in presentation.links %}
+      <li><a href="{{ link.url | relative_url | escape }}" target="_blank" rel="noopener" aria-label="{{ link.label | escape }}: {{ presentation.title | escape }}">{{ link.label | escape }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </li>
+  {% endfor %}
+  {% endfor %}
+</ul>
+{% endif %}

@@ -1,8 +1,9 @@
 _site
+_preview
 .sass-cache
 Gemfile.lock
 *.gem
 .DS_Store
 .jekyll-cache
 git-update.sh
-scratch.txt
+inspiration/

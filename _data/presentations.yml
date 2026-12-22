@@ -1,0 +1,29 @@
+talks:
+  - title: Modeling Substitution and Co-Purchase for Assortment Optimization at Catalog Scale
+    event: POMS (upcoming talk)
+    date: "2027"
+
+  - title: A Transformer-Based Choice Model for Multiple Choice with Context and Basket Effects
+    event: INFORMS Annual Meeting
+    date: "2026"
+
+  - title: "A Transformer-Based Approach to Demand Modeling: Capturing Substitution and Complementarity"
+    event: M&SOM
+    date: "2026"
+
+  - title: "A Transformer-Based Approach to Demand Modeling: Capturing Substitution and Complementarity Effects"
+    event: INFORMS Annual Meeting
+    date: "2025"
+
+posters:
+  - title: A Transformer-Based Choice Model for Multiple Choice with Context and Basket Effects
+    event: NeurIPS MLxOR Workshop
+    date: "2026"
+    poster: /assets/files/posters/NeurIPS 2026 MLxOR Workshop Transformer poster.pdf
+    presenter: Salvador K. Dzimah
+
+  - title: Representation-Space Transition Kernels for Markov Chain Choice Models at Catalog Scale
+    event: NeurIPS MLxOR Workshop
+    date: "2026"
+    poster: /assets/files/posters/NeurIPS 2026 MLxOR Workshop KSMC poster.pdf
+    presenter: Manuel Morán-Pelaez

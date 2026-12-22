@@ -1,0 +1,47 @@
+{%- assign profile = site.data.profile -%}
+{%- assign page_description = page.description -%}
+{%- if page_description == nil and page.url == "/" and profile.name and profile.academic_title -%}
+  {%- capture page_description -%}{{ profile.name }} · {{ profile.academic_title }}{%- endcapture -%}
+{%- endif -%}
+<!doctype html>
+<html lang="{{ site.lang | escape }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    {% if page.new_tab_links %}
+    <base target="_blank">
+    {% endif %}
+    <title>{{ page.title | escape }}{% if profile.name %} | {{ profile.name | escape }}{% endif %}</title>
+    {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+    <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    {% if profile.favicon %}
+    <link rel="icon" href="{{ profile.favicon | relative_url | escape }}">
+    {% endif %}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" target="_self">Skip to content</a>
+    <header class="site-header">
+      <div class="site-container site-header__inner">
+        {% if profile.name %}
+        <a class="site-name" href="{{ '/' | relative_url }}" target="_self">{{ profile.name | escape }}</a>
+        {% endif %}
+        <nav class="site-nav" aria-label="Primary">
+          {% assign nav_pages = site.pages | where_exp: "item", "item.nav_order != nil" | sort: "nav_order" %}
+          <ul class="site-nav__links">
+            {% for nav_page in nav_pages %}
+            <li><a href="{{ nav_page.url | relative_url }}" target="_self"{% if nav_page.url == page.url %} aria-current="page"{% endif %}>{{ nav_page.title | escape }}</a></li>
+            {% endfor %}
+            <li>{% include cv-link.html %}</li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" class="site-container site-main" tabindex="-1">
+      {{ content }}
+    </main>
+  </body>
+</html>

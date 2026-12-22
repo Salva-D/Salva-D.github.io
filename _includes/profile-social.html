@@ -1,0 +1,14 @@
+{% if include.links.size > 0 %}
+<ul class="profile-social" aria-label="Contact and profiles" role="list">
+  {% for link in include.links %}
+  {% assign link_scheme = link.url | split: ":" | first | downcase %}
+  <li>
+    <a class="profile-social__link" href="{{ link.url | escape }}"
+      {% if link_scheme == "mailto" %}target="_self"{% else %}target="_blank" rel="noopener"{% endif %}>
+      {% include social-icon.html name=link.icon %}
+      <span>{{ link.label | escape }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}

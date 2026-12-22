@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{% assign profile = site.data.profile %}
+<header class="profile-heading">
+  <h1>{{ profile.name | default: page.title | escape }}</h1>
+  {% if profile.academic_title %}
+  <p class="profile-heading__title">{{ profile.academic_title | escape }}</p>
+  {% endif %}
+</header>
+
+<div class="profile-intro">
+  <div class="profile-intro__media">
+    {% include profile-portrait.html profile=profile %}
+    {% include profile-social.html links=profile.social_links %}
+  </div>
+  <div class="prose">{{ content }}</div>
+</div>

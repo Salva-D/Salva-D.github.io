@@ -1,0 +1,14 @@
+{%- assign cv_path = site.data.profile.cv | strip -%}
+{%- if cv_path != empty -%}
+  {%- assign first_character = cv_path | slice: 0 -%}
+  {%- unless first_character == "/" -%}
+    {%- assign cv_path = cv_path | prepend: "/" -%}
+  {%- endunless -%}
+  {%- assign cv_file = site.static_files | where: "path", cv_path | first -%}
+  {%- assign cv_extension = cv_file.extname | downcase -%}
+{%- endif -%}
+{%- if cv_file and cv_extension == ".pdf" -%}
+<a href="{{ cv_file.path | relative_url | escape }}" target="_blank" rel="noopener" aria-label="CV (opens in a new tab)">CV</a>
+{%- else -%}
+<span class="cv-missing">CV unavailable</span>
+{%- endif -%}

@@ -1,0 +1,5 @@
+{% if include.profile.portrait %}
+<img class="profile-portrait" src="{{ include.profile.portrait | relative_url | escape }}" alt="{{ include.profile.portrait_alt | default: '' | escape }}">
+{% else %}
+<div class="profile-portrait profile-portrait--placeholder">Profile photo</div>
+{% endif %}

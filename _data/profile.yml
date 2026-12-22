@@ -1,0 +1,19 @@
+name: Salvador Dzimah Castro
+academic_title: PhD Student · MIT Operations Research Center
+portrait: /assets/img/picture.jpeg
+portrait_alt:
+cv: /assets/files/Dzimah_Salvador_CV.pdf
+favicon:
+social_links:
+  - label: Email
+    url: mailto:sdzimah@mit.edu
+    icon: email
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?hl=en&user=t1DEZY4AAAAJ&view_op=list_works
+    icon: scholar
+  - label: GitHub
+    url: https://github.com/Salva-D
+    icon: github
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/salvador-dzimah-castro-420074267/
+    icon: linkedin

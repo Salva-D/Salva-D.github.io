@@ -1,0 +1,40 @@
+{% if include.entries.size > 0 %}
+<ul class="research-list" role="list">
+  {% for publication in include.entries %}
+  {% assign status = publication.status | strip %}
+  <li class="research-entry">
+    <div class="research-entry__heading">
+      <h3 class="research-entry__title">
+        {% if publication.paper %}
+        <a href="{{ publication.paper | relative_url | escape }}" target="_blank" rel="noopener">{{ publication.title | escape }}</a>
+        {% else %}
+        {{ publication.title | escape }}
+        {% endif %}
+      </h3>
+      {% if status != empty %}
+      <span class="research-status">{{ status | escape }}</span>
+      {% endif %}
+    </div>
+    {% if publication.authors.size > 0 %}
+    <p class="research-entry__authors">{% for author in publication.authors %}{% if author.is_self %}<strong>{{ site.data.profile.name | default: author.name | escape }}</strong>{% else %}{{ author.name | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+    {% endif %}
+    {% if publication.venue or publication.year %}
+    <p class="research-entry__venue">{% if publication.venue %}{{ publication.venue | escape }}{% endif %}{% if publication.venue and publication.year %}, {% endif %}{% if publication.year %}{{ publication.year | escape }}{% endif %}</p>
+    {% endif %}
+    {% if publication.paper or publication.code or publication.links.size > 0 %}
+    <ul class="research-entry__links" role="list">
+      {% if publication.paper %}
+      <li><a href="{{ publication.paper | relative_url | escape }}" target="_blank" rel="noopener" aria-label="Paper: {{ publication.title | escape }}">Paper</a></li>
+      {% endif %}
+      {% if publication.code %}
+      <li><a href="{{ publication.code | relative_url | escape }}" target="_blank" rel="noopener" aria-label="Code: {{ publication.title | escape }}">Code</a></li>
+      {% endif %}
+      {% for link in publication.links %}
+      <li><a href="{{ link.url | relative_url | escape }}" target="_blank" rel="noopener" aria-label="{{ link.label | escape }}: {{ publication.title | escape }}">{{ link.label | escape }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}

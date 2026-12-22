@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{% assign profile = site.data.profile %}
+<div class="inner-page">
+  <aside class="page-profile" aria-label="Profile">
+    {% include profile-portrait.html profile=profile %}
+    <div>
+      {% if profile.name %}
+      <p class="page-profile__name">{{ profile.name | escape }}</p>
+      {% endif %}
+      {% if profile.academic_title %}
+      <p class="page-profile__title">{{ profile.academic_title | escape }}</p>
+      {% endif %}
+      {% include profile-social.html links=profile.social_links %}
+    </div>
+  </aside>
+  <div class="prose">
+    <h1 class="page-title">{{ page.title | escape }}</h1>
+    {{ content }}
+  </div>
+</div>
