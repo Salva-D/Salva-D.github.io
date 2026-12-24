@@ -20,7 +20,7 @@ posters:
     event: NeurIPS MLxOR Workshop
     date: "2026"
     poster: /assets/files/posters/NeurIPS 2026 MLxOR Workshop Transformer poster.pdf
-    presenter: Salvador K. Dzimah
+    is_self: true
 
   - title: Representation-Space Transition Kernels for Markov Chain Choice Models at Catalog Scale
     event: NeurIPS MLxOR Workshop

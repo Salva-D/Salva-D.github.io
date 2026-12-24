@@ -3,9 +3,13 @@
 <ul class="research-list" role="list">
   {% for date_group in date_groups %}
   {% for presentation in date_group.items %}
+  {% assign presenter = presentation.presenter %}
+  {% if presentation.is_self %}
+    {% assign presenter = site.data.profile.author_name | default: presenter %}
+  {% endif %}
   <li class="research-entry">
     <h3 class="research-entry__title">{{ presentation.title | escape }}</h3>
-    {% if presentation.event or presentation.date or presentation.presenter %}
+    {% if presentation.event or presentation.date or presenter %}
     <p class="research-entry__venue">
       {%- if presentation.event -%}
         {{ presentation.event | escape }}{% if presentation.date %}, {% endif %}
@@ -15,8 +19,8 @@
       {%- elsif presentation.date -%}
         <time datetime="{{ presentation.date | date: '%Y-%m-%d' }}">{{ presentation.date | date: '%Y' }}</time>
       {%- endif -%}
-      {%- if presentation.presenter -%}
-        {% if presentation.event or presentation.date %} · {% endif %}Presented by {{ presentation.presenter | escape }}
+      {%- if presenter -%}
+        {% if presentation.event or presentation.date %} · {% endif %}Presented by {{ presenter | escape }}
       {%- endif -%}
     </p>
     {% endif %}
